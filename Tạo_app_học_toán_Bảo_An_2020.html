@@ -1,0 +1,2970 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>Học Lập Trình 0-1 Cùng Điệp Viên Bảo An</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker style) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --tertiary: #0096cc;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-container: #fee2e2;
+
+      /* Semantic */
+      --positive: #15803d;
+      --positive-container: #dcfce7;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --focus: #c2207f;
+
+      /* Interactive Domain Tokens */
+      --pixel-on: #f04da6;
+      --pixel-on-hover: #d82e8e;
+      --pixel-off: #ffffff;
+      --bulb-glow: #ffd166;
+      --bulb-glow-core: #fff3b0;
+      --bulb-off: #e8dce8;
+      --bulb-base: #907898;
+      --gold-badge: #f59e0b;
+      --gold-badge-bg: #fef3c7;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts */
+      --font-headline: 'DM Sans', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-label: 'DM Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 1.25rem;
+      --rounded-sm: 0.875rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.3);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-positive: 0 4px 16px rgb(21 128 61 / 0.2);
+      --shadow-bulb: 0 0 24px rgb(255 209 102 / 0.75);
+      --pop-scale: scale(1.03);
+      --press-scale: scale(0.97);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Type scale (Focused Tool + kid-friendly legibility) */
+      --display-size: clamp(1.85rem, 1.35rem + 1.6vw, 2.65rem);
+      --headline-size: clamp(1.3rem, 1.1rem + 0.65vw, 1.65rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.22rem);
+      --body-size: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    h2, .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h2 em, .section-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    h3, .card-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .kicker-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      display: inline-block;
+    }
+
+    .lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    /* Sticker Cards */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .card-sky { box-shadow: var(--shadow-sky); }
+    .card-grape { box-shadow: var(--shadow-grape); }
+    .card-positive { box-shadow: var(--shadow-positive); }
+
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink-deep);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .hero-mascot-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    /* Pills & Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: none;
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+      user-select: none;
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: var(--press-scale); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-grape-deep); }
+
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-soft.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .btn-quiet {
+      background: transparent;
+      color: var(--primary);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .btn-quiet:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn-danger-arm {
+      background: var(--error);
+      color: var(--on-error);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+
+    .tag-grape {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--secondary);
+      color: var(--secondary);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+
+    /* Key Figures Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .stat-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .stat-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .stat-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+
+    .stat-value {
+      font-weight: 900;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+    .stat-card:nth-child(3n+3) .stat-value { color: var(--secondary); }
+
+    /* Lollipop Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 18px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+      padding: 3px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      transition: width var(--dur-long) var(--ease-bounce);
+    }
+    .progress-fill-sky {
+      background: var(--tertiary);
+    }
+
+    /* Quick Nav Pills */
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: var(--shadow-pink);
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .nav-pill:hover {
+      transform: var(--pop-scale);
+      box-shadow: var(--shadow-pink-deep);
+      color: var(--primary);
+    }
+
+    /* Visual Rule Box */
+    .rule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .rule-tile {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .rule-icon-box {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+      border-radius: var(--rounded);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.5rem;
+    }
+    .rule-icon-off {
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: 2px solid var(--outline-variant);
+    }
+    .rule-icon-on {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .rule-icon-5bit {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    /* Lookup Chart */
+    .lookup-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .lookup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .lookup-chip {
+      background: var(--surface-container);
+      border: 2px solid transparent;
+      border-radius: var(--rounded-sm);
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      cursor: pointer;
+      min-height: 44px;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+    .lookup-chip:hover {
+      transform: var(--pop-scale);
+      background: var(--surface-container-high);
+    }
+    .lookup-chip.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .lookup-letter {
+      font-weight: 900;
+      font-size: 1.25rem;
+      color: var(--on-surface);
+    }
+    .lookup-bits {
+      font-weight: 700;
+      font-size: 0.85rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+    }
+    .mini-lamps {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+    .mini-lamp {
+      width: 11px;
+      height: 11px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+    }
+    .mini-lamp.is-on {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .lookup-inspector {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .weight-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .weight-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-sm);
+      background: var(--surface-container-low);
+      min-width: 52px;
+      border: 2px solid var(--outline-variant);
+    }
+    .weight-pill.is-on {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Badges Showcase */
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .badge-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-sm);
+      opacity: 0.72;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .badge-card.is-unlocked {
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-pink);
+      opacity: 1;
+      animation: badge-pop var(--dur-long) var(--ease-bounce);
+    }
+    .badge-card.is-unlocked:hover { transform: var(--lift); }
+
+    @keyframes badge-pop {
+      0% { transform: scale(0.85); }
+      60% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    /* Mission Sections */
+    .mission-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .mission-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    /* Question Cards */
+    .question-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+    .question-card:nth-of-type(even) { box-shadow: var(--shadow-grape); }
+    .question-card.state-correct { box-shadow: var(--shadow-positive); }
+
+    .question-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .status-pill.is-correct {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .status-pill.is-wrong {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Cipher 5-Bit Slots */
+    .cipher-groups {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: stretch;
+    }
+    .cipher-unit {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+      min-width: 120px;
+      flex: 1 1 130px;
+      max-width: 190px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), border-color var(--dur-micro) var(--ease-out);
+    }
+    .cipher-unit:hover { transform: var(--pop-scale); }
+    .cipher-unit.is-active {
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .bit-code-display {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.14em;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .letter-slot {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: 2px dashed var(--outline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.5rem;
+      color: var(--primary);
+    }
+    .letter-slot.is-filled {
+      border-style: solid;
+      border-color: var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .cipher-keyboard {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+      padding: var(--space-sm);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+    }
+    .key-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      border: none;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-pink);
+      transition: transform var(--dur-micro) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+    .key-btn:hover {
+      transform: var(--pop-scale);
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .key-btn:active { transform: var(--press-scale); }
+
+    /* Feedback / Detailed Explanation Box */
+    .feedback-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: none;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .feedback-box.is-visible { display: flex; }
+    .feedback-box.is-correct {
+      background: var(--positive-container);
+      color: var(--on-surface);
+    }
+    .feedback-box.is-wrong {
+      background: var(--warning-container);
+      color: var(--on-surface);
+    }
+    .feedback-box.is-hint {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    /* Pixel Art 0-1 Grid */
+    .pixel-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    @container (max-width: 640px) {
+      .pixel-workspace { grid-template-columns: 1fr; }
+    }
+
+    .pixel-matrix-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: var(--space-xs);
+    }
+    .pixel-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .row-code-pill {
+      min-width: 132px;
+      padding: 6px 10px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      font-weight: 800;
+      font-size: 0.92rem;
+      letter-spacing: 0.14em;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .row-code-pill.is-row-match {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    .pixel-cells-row {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(38px, 46px));
+      gap: 5px;
+    }
+    .pixel-cell {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      min-width: 38px;
+      min-height: 38px;
+      border-radius: var(--rounded-sm);
+      border: 2px solid var(--outline-variant);
+      background: var(--pixel-off);
+      color: var(--on-surface-variant);
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: transform var(--dur-micro) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+      user-select: none;
+    }
+    .pixel-cell:hover { transform: scale(1.06); }
+    .pixel-cell.is-on {
+      background: var(--pixel-on);
+      border-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .pixel-cell.is-diff {
+      outline: 3px solid var(--warning);
+      outline-offset: 1px;
+    }
+
+    .pixel-preview-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+      text-align: center;
+    }
+
+    .mini-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 16px);
+      gap: 2px;
+      padding: var(--space-sm);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-sm);
+    }
+    .mini-preview-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      background: var(--surface-container);
+    }
+    .mini-preview-dot.is-on { background: var(--pixel-on); }
+
+    /* Light Switch Game */
+    .bulbs-stage {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      justify-content: flex-start;
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+    }
+    .bulb-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-width: 96px;
+      flex: 0 1 112px;
+      box-shadow: var(--shadow-pink);
+    }
+    .bulb-visual {
+      width: 64px;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded-full);
+      transition: filter var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-bounce);
+    }
+    .bulb-visual.is-on {
+      filter: drop-shadow(0 0 12px var(--bulb-glow));
+      transform: scale(1.06);
+    }
+    .switch-btn {
+      min-width: 82px;
+      min-height: 44px;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+    .switch-btn:hover { transform: var(--pop-scale); }
+    .switch-btn.is-on {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .bit-readout-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      font-weight: 800;
+    }
+    .bit-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      font-weight: 900;
+      font-size: 1.15rem;
+    }
+    .bit-chip.is-one {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Summary & Email Report */
+    .report-table-wrap {
+      overflow-x: auto;
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+    }
+    .report-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .report-table th {
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .report-table td {
+      padding: var(--space-sm) var(--space-md);
+      vertical-align: top;
+    }
+    .report-table tbody tr:nth-child(even) {
+      background: var(--surface-container);
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .form-label {
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .pill-input, .soft-textarea {
+      width: 100%;
+      background: var(--surface-container);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .pill-input { border-radius: var(--rounded-full); min-height: 44px; }
+    .pill-input:focus, .soft-textarea:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 3px var(--primary-container);
+    }
+
+    .email-preview-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      white-space: pre-wrap;
+      font-size: 0.93rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    /* Celebration Toast Banner */
+    .celebration-banner {
+      position: fixed;
+      bottom: var(--space-lg);
+      right: var(--space-lg);
+      max-width: 380px;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink-deep);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      z-index: 50;
+      transform: translateY(140%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform var(--dur-long) var(--ease-bounce), opacity var(--dur-short) var(--ease-out);
+    }
+    .celebration-banner.is-shown {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Confetti Overlay */
+    .confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      overflow: hidden;
+    }
+    .confetti-piece {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: var(--rounded-full);
+      animation: confetti-fall 1.35s var(--ease-out) forwards;
+    }
+    @keyframes confetti-fall {
+      0% { transform: translateY(-20px) scale(0.8); opacity: 1; }
+      100% { transform: translateY(85vh) rotate(360deg) scale(1); opacity: 0; }
+    }
+
+    .inline-msg {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--positive-container);
+      color: var(--positive);
+      font-weight: 700;
+      display: none;
+    }
+    .inline-msg.is-shown { display: inline-flex; align-items: center; gap: var(--space-xs); }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-lg); }
+      .hero-panel { grid-template-columns: 1fr; padding: var(--space-lg); }
+      .pixel-cells-row { grid-template-columns: repeat(7, minmax(34px, 1fr)); gap: 3px; }
+      .pixel-cell { min-width: 34px; min-height: 34px; }
+      .row-code-pill { min-width: 112px; font-size: 0.82rem; letter-spacing: 0.08em; }
+      .celebration-banner { left: var(--space-sm); right: var(--space-sm); bottom: var(--space-sm); max-width: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+
+  <div id="celebration-banner" class="celebration-banner" role="status" aria-live="polite">
+    <div id="celebration-icon" aria-hidden="true"></div>
+    <div style="flex:1;">
+      <div id="celebration-title" style="font-weight:800; color:var(--primary);">Tuyệt vời quá!</div>
+      <div id="celebration-text" style="font-size:0.92rem; color:var(--on-surface-variant);">Bảo An đã mở khóa huy hiệu mới!</div>
+    </div>
+    <button type="button" class="btn btn-quiet" onclick="hideCelebration()" aria-label="Đóng thông báo">✕</button>
+  </div>
+
+  <main class="page-grid">
+    <!-- HERO SECTION -->
+    <header class="hero-panel">
+      <div class="hero-copy">
+        <div class="pill-row">
+          <span class="badge-pill">Điệp Viên Nhí 2020</span>
+          <span class="tag-grape">Tư duy lập trình 0–1</span>
+        </div>
+        <h1 class="display">Học Lập Trình 0–1 Cùng Điệp Viên <em>Bảo An</em></h1>
+        <p class="lede">Chào mừng bé <strong>Ngô Bảo An</strong> bước vào trạm giải mã hồng siêu đáng yêu! Chỉ với hai con số kỳ diệu <strong>0</strong> và <strong>1</strong>, bé sẽ giải mã tên của mình và ba, vẽ tranh pixel trái tim hồng và điều khiển dàn đèn thông minh.</p>
+
+        <div class="pill-row" role="toolbar" aria-label="Điều khiển âm thanh và điều hướng">
+          <button type="button" id="btn-music" class="btn btn-primary" onclick="toggleMusic()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            <span id="music-label">Bật nhạc vui nhộn</span>
+          </button>
+          <button type="button" id="btn-sfx" class="btn btn-soft is-active" onclick="toggleSfx()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <span id="sfx-label">Âm thanh: Đang bật</span>
+          </button>
+          <a href="#ket-qua" class="btn btn-secondary">Xem điểm &amp; Gửi Email</a>
+        </div>
+      </div>
+
+      <div class="hero-mascot-wrap">
+        <svg width="168" height="168" viewBox="0 0 160 160" aria-hidden="true">
+          <circle cx="80" cy="80" r="72" fill="var(--primary-container)" opacity="0.35"/>
+          <circle cx="80" cy="86" r="46" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="4"/>
+          <path d="M36 74 C36 38, 124 38, 124 74 C118 58, 96 52, 80 54 C64 52, 42 58, 36 74 Z" fill="var(--on-surface)"/>
+          <circle cx="48" cy="46" r="11" fill="var(--primary)"/>
+          <circle cx="112" cy="46" r="11" fill="var(--primary)"/>
+          <path d="M40 42 L56 50 M56 42 L40 50" stroke="var(--on-primary)" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Detective Glasses 0 and 1 -->
+          <circle cx="62" cy="86" r="14" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="4"/>
+          <circle cx="98" cy="86" r="14" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="4"/>
+          <line x1="76" y1="86" x2="84" y2="86" stroke="var(--secondary)" stroke-width="4"/>
+          <text x="62" y="91" text-anchor="middle" font-size="14" font-weight="900" fill="var(--primary)">0</text>
+          <text x="98" y="91" text-anchor="middle" font-size="14" font-weight="900" fill="var(--primary)">1</text>
+          <!-- Rosy cheeks & Smile -->
+          <circle cx="46" cy="98" r="6" fill="var(--primary-container)"/>
+          <circle cx="114" cy="98" r="6" fill="var(--primary-container)"/>
+          <path d="M68 106 Q80 118 92 106" fill="none" stroke="var(--primary)" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <div style="text-align:center;">
+          <div style="font-weight:800; color:var(--primary);">Hồ sơ Điệp Viên #2020</div>
+          <div style="font-size:0.9rem; color:var(--on-surface-variant);">Ngô Bảo An • Siêu nhí 0–1</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- PROGRESS & KEY FIGURES -->
+    <section aria-label="Bảng theo dõi tiến độ">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="kicker-label">Điểm Điệp Viên</span>
+          <div id="stat-score" class="stat-value">0 / 12</div>
+          <span style="font-size:0.9rem; color:var(--on-surface-variant);">Số câu giải đúng</span>
+        </div>
+        <div class="stat-card">
+          <span class="kicker-label">Ngôi Sao Thưởng</span>
+          <div id="stat-stars" class="stat-value">0 ★</div>
+          <span style="font-size:0.9rem; color:var(--on-surface-variant);">Mỗi câu đúng +10 ★</span>
+        </div>
+        <div class="stat-card">
+          <span class="kicker-label">Huy Hiệu Đã Mở</span>
+          <div id="stat-badges" class="stat-value">0 / 5</div>
+          <span style="font-size:0.9rem; color:var(--on-surface-variant);">Bộ sưu tập sticker hồng</span>
+        </div>
+      </div>
+      <div style="margin-top: var(--space-md);">
+        <div style="display:flex; justify-content:space-between; margin-bottom:var(--space-xs); font-weight:700; font-size:0.9rem;">
+          <span>Tiến độ hoàn thành nhiệm vụ</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="main-progress-bar">
+          <div id="main-progress-fill" class="progress-fill progress-fill-sky"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK NAVIGATION -->
+    <nav class="nav-strip" aria-label="Đi nhanh tới các phần">
+      <a class="nav-pill" href="#quy-tac">📖 Hộp Quy Tắc 0–1</a>
+      <a class="nav-pill" href="#huy-hieu">🏅 Huy Hiệu</a>
+      <a class="nav-pill" href="#nhiem-vu-1">🔐 1. Giải Mật Mã Tên Bé</a>
+      <a class="nav-pill" href="#nhiem-vu-2">💖 2. Vẽ Tranh Pixel Hồng</a>
+      <a class="nav-pill" href="#nhiem-vu-3">💡 3. Công Tắc Bóng Đèn</a>
+      <a class="nav-pill" href="#ket-qua">✉️ Chấm Điểm &amp; Gửi Email</a>
+    </nav>
+
+    <!-- VISUAL RULE GUIDE BOX -->
+    <section id="quy-tac" class="card card-sky">
+      <div class="mission-header">
+        <div>
+          <span class="kicker-label">Bí kíp cho Điệp viên</span>
+          <h2 class="section-title">Hộp Hướng Dẫn <em>Quy Tắc 0–1</em> Trực Quan</h2>
+        </div>
+        <button type="button" class="btn btn-soft" onclick="toggleLookupPanel()" id="btn-toggle-lookup">Thu gọn bảng tra cứu</button>
+      </div>
+      <p style="margin:0; color:var(--on-surface-variant);">Máy tính không đọc chữ cái như người đâu! Máy tính chỉ hiểu hai tín hiệu <strong>0</strong> và <strong>1</strong>. Bảo An hãy nhớ 3 quy tắc vàng này nhé:</p>
+
+      <div class="rule-grid">
+        <div class="rule-tile">
+          <div class="rule-icon-box rule-icon-off">0</div>
+          <div>
+            <strong>Số 0 = TẮT / Ô Trắng</strong>
+            <div style="font-size:0.9rem; color:var(--on-surface-variant);">Bóng đèn tắt tối, hoặc ô màu trắng tinh không tô.</div>
+          </div>
+        </div>
+        <div class="rule-tile">
+          <div class="rule-icon-box rule-icon-on">1</div>
+          <div>
+            <strong>Số 1 = BẬT / Ô Hồng</strong>
+            <div style="font-size:0.9rem; color:var(--on-surface-variant);">Bóng đèn bật sáng rực, hoặc tô ô màu hồng xinh!</div>
+          </div>
+        </div>
+        <div class="rule-tile">
+          <div class="rule-icon-box rule-icon-5bit">5</div>
+          <div>
+            <strong>Cụm 5 Bit = 1 Chữ Cái</strong>
+            <div style="font-size:0.9rem; color:var(--on-surface-variant);">5 bóng đèn xếp cạnh nhau tạo ra một chữ cái bí mật từ A đến Z.</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="lookup-panel" style="display:flex; flex-direction:column; gap:var(--space-md);">
+        <div class="lookup-controls">
+          <div>
+            <strong>Bảng Tra Cứu Mật Mã 5-Bit (Nhấn vào chữ để nghe âm thanh &amp; xem đèn sáng!)</strong>
+          </div>
+          <div class="pill-row">
+            <button type="button" id="filter-family" class="btn btn-soft is-active" onclick="setLookupFilter('family')">Chữ trong tên bé &amp; ba</button>
+            <button type="button" id="filter-all" class="btn btn-soft" onclick="setLookupFilter('all')">Tất cả A–Z</button>
+          </div>
+        </div>
+
+        <div id="lookup-inspector" class="lookup-inspector">
+          <div>
+            <span class="kicker-label">Đang soi chữ cái</span>
+            <div style="display:flex; align-items:baseline; gap:var(--space-md);">
+              <span id="insp-letter" style="font-size:2rem; font-weight:900; color:var(--primary);">A</span>
+              <span id="insp-desc" style="font-weight:700; color:var(--on-surface);">Vị trí số 1 • Mã 5-bit: 00001</span>
+            </div>
+          </div>
+          <div id="insp-weights" class="weight-pills" aria-label="Chi tiết 5 bóng đèn trọng số"></div>
+        </div>
+
+        <div id="lookup-grid" class="lookup-grid"></div>
+      </div>
+    </section>
+
+    <!-- BADGES SHOWCASE -->
+    <section id="huy-hieu" class="card card-grape">
+      <div>
+        <span class="kicker-label">Khen thưởng sinh động</span>
+        <h2 class="section-title">Bộ Sưu Tập <em>Huy Hiệu</em> Điệp Viên Bảo An</h2>
+      </div>
+      <div id="badges-grid" class="badges-grid"></div>
+    </section>
+
+    <!-- MISSION 1: 5-BIT CIPHER DECODING -->
+    <section id="nhiem-vu-1" class="mission-section">
+      <div class="mission-header">
+        <div>
+          <span class="kicker-label">Nhiệm vụ 1 • Câu 1 đến Câu 5</span>
+          <h2 class="section-title">Giải Mật Mã Tên Bé: <em>AN • BAO • NGO KHAC VU</em></h2>
+          <p class="lede">Chạm vào từng ô trống bên dưới cụm 5 bóng đèn, rồi chọn chữ cái tương ứng trên bàn phím chữ cái nhé!</p>
+        </div>
+        <button type="button" class="btn btn-quiet" onclick="resetMission1(this)">Làm lại Phần 1</button>
+      </div>
+
+      <div id="mission-1-container" style="display:flex; flex-direction:column; gap:var(--space-lg);"></div>
+
+      <div id="family-secret-banner" class="card card-positive" style="display:none; text-align:center; align-items:center;">
+        <span class="badge-pill">Mật mã gia đình đã giải hoàn tất!</span>
+        <h3 style="font-size:1.45rem; color:var(--primary);">BÉ NGÔ BẢO AN ❤️ BA NGÔ KHẮC VŨ</h3>
+        <p style="margin:0; color:var(--on-surface-variant);">Bảo An giải mã giỏi quá! Cả 5 cụm mật mã 5-bit đã hiện nguyên hình rồi!</p>
+      </div>
+    </section>
+
+    <!-- MISSION 2: PINK PIXEL ART 0-1 -->
+    <section id="nhiem-vu-2" class="mission-section">
+      <div class="mission-header">
+        <div>
+          <span class="kicker-label">Nhiệm vụ 2 • Câu 6 đến Câu 8 + Góc Sáng Tạo</span>
+          <h2 class="section-title">Vẽ Tranh Pixel 0–1 <em>Màu Hồng</em></h2>
+          <p class="lede">Nhìn dãy số ở đầu mỗi hàng: <strong>0</strong> để ô trắng, <strong>1</strong> tô ô màu hồng! Chạm hoặc giữ chuột kéo để tô thật nhanh nhé.</p>
+        </div>
+        <div class="pill-row">
+          <button type="button" id="btn-toggle-pixel-nums" class="btn btn-soft is-active" onclick="togglePixelNumbers()">Đang hiện số 0/1 trong ô</button>
+          <button type="button" class="btn btn-quiet" onclick="resetMission2(this)">Làm lại Phần 2</button>
+        </div>
+      </div>
+
+      <div id="mission-2-container" style="display:flex; flex-direction:column; gap:var(--space-lg);"></div>
+
+      <!-- Free Draw Studio -->
+      <div class="question-card card-sky">
+        <div class="question-top">
+          <div>
+            <span class="badge-pill">Góc Sáng Tạo Tự Do</span>
+            <h3 style="margin-top:var(--space-xs);">Tự Vẽ Tranh 0–1 Của Riêng Bảo An</h3>
+          </div>
+          <div class="pill-row">
+            <button type="button" class="btn btn-soft" onclick="applyFreeStamp('star')">Mẫu Ngôi Sao ⭐</button>
+            <button type="button" class="btn btn-soft" onclick="applyFreeStamp('bow')">Mẫu Nơ Xinh 🎀</button>
+            <button type="button" class="btn btn-quiet" onclick="clearFreeStudio()">Xóa trắng</button>
+          </div>
+        </div>
+        <div class="pixel-workspace">
+          <div id="free-studio-grid" class="pixel-matrix-rows"></div>
+          <div class="pixel-preview-card">
+            <strong>Mã 0–1 máy tính vừa ghi lại:</strong>
+            <div id="free-studio-preview" class="mini-preview-grid"></div>
+            <pre id="free-studio-code" style="margin:0; font-family:inherit; font-weight:700; font-size:0.88rem; letter-spacing:0.15em; color:var(--primary);"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MISSION 3: LIGHT BULB SWITCHES -->
+    <section id="nhiem-vu-3" class="mission-section">
+      <div class="mission-header">
+        <div>
+          <span class="kicker-label">Nhiệm vụ 3 • Câu 9 đến Câu 12</span>
+          <h2 class="section-title">Trò Chơi <em>Công Tắc Bóng Đèn</em> (1 = Bật, 0 = Tắt)</h2>
+          <p class="lede">Chạm vào bóng đèn hoặc công tắc để Bật sáng (<strong>1</strong>) hoặc Tắt (<strong>0</strong>) theo đúng yêu cầu từng thử thách!</p>
+        </div>
+        <button type="button" class="btn btn-quiet" onclick="resetMission3(this)">Làm lại Phần 3</button>
+      </div>
+
+      <div id="mission-3-container" style="display:flex; flex-direction:column; gap:var(--space-lg);"></div>
+    </section>
+
+    <!-- SUMMARY, EXPLANATIONS, RETRY & EMAIL REPORT -->
+    <section id="ket-qua" class="card">
+      <div class="mission-header">
+        <div>
+          <span class="kicker-label">Tổng kết &amp; Báo cáo phụ huynh</span>
+          <h2 class="section-title">Chấm Điểm, <em>Giải Thích</em> &amp; Gửi Kết Quả Về Email</h2>
+        </div>
+        <div class="pill-row">
+          <button type="button" class="btn btn-primary" onclick="gradeAllQuestions()">Chấm điểm tất cả 12 câu</button>
+          <button type="button" id="btn-reset-all" class="btn btn-soft" onclick="resetAllWork(this)">Làm lại toàn bộ bài</button>
+        </div>
+      </div>
+
+      <div id="overall-verdict" class="lookup-inspector">
+        <div>
+          <span class="kicker-label">Kết quả hiện tại của bé Ngô Bảo An</span>
+          <div id="verdict-headline" style="font-size:1.35rem; font-weight:900; color:var(--primary);">Sẵn sàng chấm điểm!</div>
+          <div id="verdict-sub" style="color:var(--on-surface-variant);">Bé hãy làm các câu hỏi ở trên hoặc nhấn "Chấm điểm tất cả 12 câu" để xem chi tiết từng câu nhé.</div>
+        </div>
+        <div id="verdict-score-pill" class="badge-pill" style="font-size:1.1rem; padding:var(--space-sm) var(--space-lg);">0 / 12 câu đúng</div>
+      </div>
+
+      <!-- Detailed Explanations Table -->
+      <div class="report-table-wrap">
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Câu</th>
+              <th>Nhiệm vụ</th>
+              <th>Trạng thái</th>
+              <th>Giải thích chi tiết</th>
+            </tr>
+          </thead>
+          <tbody id="summary-table-body"></tbody>
+        </table>
+      </div>
+
+      <!-- Email Export Panel -->
+      <div style="background:var(--surface-container); border-radius:var(--rounded); padding:var(--space-lg); display:flex; flex-direction:column; gap:var(--space-md);">
+        <div>
+          <span class="kicker-label">Gửi báo cáo học tập</span>
+          <h3 style="margin-top:var(--space-xs);">Gửi kết quả làm bài về email: <span style="color:var(--primary);">vungo79@gmail.com</span></h3>
+        </div>
+
+        <div class="form-field">
+          <label for="parent-note-input" class="form-label">Lời nhắn của Bảo An hoặc Ba/Mẹ (tùy chọn)</label>
+          <textarea id="parent-note-input" class="soft-textarea" rows="2" placeholder="Ví dụ: Hôm nay Bảo An rất thích vẽ trái tim hồng 0-1!" oninput="updateParentNote(this.value)"></textarea>
+        </div>
+
+        <div class="form-field">
+          <span class="form-label">Xem trước nội dung Email gửi về vungo79@gmail.com</span>
+          <pre id="email-preview-box" class="email-preview-box"></pre>
+        </div>
+
+        <div class="pill-row">
+          <a id="btn-mailto-send" class="btn btn-primary" href="mailto:vungo79@gmail.com">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            Gửi kết quả về vungo79@gmail.com
+          </a>
+          <button type="button" class="btn btn-secondary" onclick="copyReportToClipboard()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Sao chép nội dung báo cáo
+          </button>
+          <button type="button" class="btn btn-soft" onclick="downloadReportFile()">
+            Tải phiếu kết quả (.txt)
+          </button>
+        </div>
+        <div id="email-action-feedback" class="inline-msg" role="status"></div>
+      </div>
+    </section>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA DEFINITIONS (All strings use backtick template literals)
+    // =========================================================================
+    const ALPHABET_5BIT = [];
+    for (let i = 1; i <= 26; i++) {
+      const ch = String.fromCharCode(64 + i);
+      const bits = i.toString(2).padStart(5, '0');
+      ALPHABET_5BIT.push({ letter: ch, index: i, bits: bits });
+    }
+    const FAMILY_LETTERS = ['A', 'B', 'C', 'G', 'H', 'K', 'N', 'O', 'U', 'V'];
+
+    const MISSION_1_QUESTIONS = [
+      {
+        id: 'q1',
+        num: 1,
+        title: `Giải mã tên gọi thân thương của bé`,
+        subtitle: `Ghép 2 cụm 5-bit để tìm ra tên 2 chữ cái của bé nhé!`,
+        answer: `AN`,
+        codes: [`00001`, `01110`],
+        explanation: `00001 = 1 → chữ A; 01110 = 8 + 4 + 2 = 14 → chữ N. Ghép lại là AN!`
+      },
+      {
+        id: 'q2',
+        num: 2,
+        title: `Giải mã tên đệm đáng yêu`,
+        subtitle: `Mở khóa 3 cụm 5-bit để tìm tên đệm của Bảo An!`,
+        answer: `BAO`,
+        codes: [`00010`, `00001`, `01111`],
+        explanation: `00010 = 2 → B; 00001 = 1 → A; 01111 = 8 + 4 + 2 + 1 = 15 → O. Ghép lại là BAO!`
+      },
+      {
+        id: 'q3',
+        num: 3,
+        title: `Giải mã họ của gia đình`,
+        subtitle: `Cụm mật mã gồm 3 chữ cái đầu tiên trong họ tên đầy đủ!`,
+        answer: `NGO`,
+        codes: [`01110`, `00111`, `01111`],
+        explanation: `01110 = 14 → N; 00111 = 4 + 2 + 1 = 7 → G; 01111 = 15 → O. Ghép lại là NGO!`
+      },
+      {
+        id: 'q4',
+        num: 4,
+        title: `Giải mã tên đệm của ba`,
+        subtitle: `Thử thách Siêu Điệp Viên với 4 chữ cái bí mật!`,
+        answer: `KHAC`,
+        codes: [`01011`, `01000`, `00001`, `00011`],
+        explanation: `01011 = 8 + 2 + 1 = 11 → K; 01000 = 8 → H; 00001 = 1 → A; 00011 = 2 + 1 = 3 → C. Ghép lại là KHAC!`
+      },
+      {
+        id: 'q5',
+        num: 5,
+        title: `Giải mã tên của ba`,
+        subtitle: `Hai cụm 5-bit cuối cùng để hoàn thành mật mã gia đình!`,
+        answer: `VU`,
+        codes: [`10110`, `10101`],
+        explanation: `10110 = 16 + 4 + 2 = 22 → V; 10101 = 16 + 4 + 1 = 21 → U. Ghép lại là VU!`
+      }
+    ];
+
+    const MISSION_2_QUESTIONS = [
+      {
+        id: 'q6',
+        num: 6,
+        title: `Tranh Pixel: Trái Tim Hồng 💖`,
+        subtitle: `Tô các ô số 1 thành màu hồng, giữ ô số 0 màu trắng để hiện hình trái tim!`,
+        targetName: `Trái Tim Hồng 💖`,
+        target: [
+          [0,1,1,0,1,1,0],
+          [1,1,1,1,1,1,1],
+          [1,1,1,1,1,1,1],
+          [1,1,1,1,1,1,1],
+          [0,1,1,1,1,1,0],
+          [0,0,1,1,1,0,0],
+          [0,0,0,1,0,0,0]
+        ],
+        explanation: `Trái tim đối xứng gồm 7 hàng: Hàng 1 có 2 đỉnh tim (0110110), Hàng 2–4 đầy đủ 7 ô hồng (1111111), sau đó thu nhọn dần xuống mũi nhọn ở Hàng 7 (0001000).`
+      },
+      {
+        id: 'q7',
+        num: 7,
+        title: `Tranh Pixel: Vương Miện Công Chúa 👑`,
+        subtitle: `Giải mã bức tranh chiếc vương miện lấp lánh của Bảo An!`,
+        targetName: `Vương Miện Công Chúa 👑`,
+        target: [
+          [1,0,0,1,0,0,1],
+          [1,0,1,1,1,0,1],
+          [1,1,1,1,1,1,1],
+          [1,1,1,1,1,1,1],
+          [1,1,1,1,1,1,1],
+          [0,1,1,1,1,1,0],
+          [0,1,1,1,1,1,0]
+        ],
+        explanation: `Vương miện có 3 đỉnh nhọn ở Hàng 1 (1001001), thân rộng ở Hàng 3–5 (1111111) và chân đế gọn 5 ô hồng ở Hàng 6–7 (0111110).`
+      },
+      {
+        id: 'q8',
+        num: 8,
+        title: `Tranh Pixel: Bông Hoa Xinh 🌸`,
+        subtitle: `Tô theo dãy 0–1 để nở ra một bông hoa hồng thật xinh nhé!`,
+        targetName: `Bông Hoa Xinh 🌸`,
+        target: [
+          [0,0,1,1,1,0,0],
+          [0,1,1,0,1,1,0],
+          [1,1,0,0,0,1,1],
+          [0,1,1,0,1,1,0],
+          [0,0,1,1,1,0,0],
+          [0,0,0,1,0,0,0],
+          [0,1,1,1,1,1,0]
+        ],
+        explanation: `Hàng 1–5 tạo vòng cánh hoa tròn với nhị trắng ở giữa (0), Hàng 6 là thân cây (0001000) và Hàng 7 là chiếc lá (0111110).`
+      }
+    ];
+
+    const FREE_STAMPS = {
+      star: [
+        [0,0,0,1,0,0,0],
+        [0,0,1,1,1,0,0],
+        [1,1,1,1,1,1,1],
+        [0,1,1,1,1,1,0],
+        [0,0,1,1,1,0,0],
+        [0,1,1,0,1,1,0],
+        [1,0,0,0,0,0,1]
+      ],
+      bow: [
+        [1,1,0,0,0,1,1],
+        [1,1,1,0,1,1,1],
+        [1,1,1,1,1,1,1],
+        [1,1,1,0,1,1,1],
+        [1,1,0,0,0,1,1],
+        [0,0,1,0,1,0,0],
+        [0,1,0,0,0,1,0]
+      ]
+    };
+
+    const MISSION_3_QUESTIONS = [
+      {
+        id: 'q9',
+        num: 9,
+        type: 'switches',
+        title: `Bật dãy đèn mật mã: 1 0 1 1 0`,
+        subtitle: `Gạt 5 công tắc để tạo đúng dãy 1 0 1 1 0 (chữ V tên ba Vũ!).`,
+        target: [1, 0, 1, 1, 0],
+        labels: [`Đèn 1`, `Đèn 2`, `Đèn 3`, `Đèn 4`, `Đèn 5`],
+        explanation: `Ta bật sáng (1) ở Đèn 1, Đèn 3, Đèn 4 và tắt (0) ở Đèn 2, Đèn 5 → tạo thành dãy 1 0 1 1 0.`
+      },
+      {
+        id: 'q10',
+        num: 10,
+        type: 'read_bulbs',
+        title: `Đọc mã 0–1 từ dàn đèn đang sáng`,
+        subtitle: `Quan sát 6 bóng đèn bên dưới (Sáng = 1, Tắt = 0) rồi bấm dãy số 0–1 tương ứng!`,
+        displayBulbs: [1, 0, 0, 1, 1, 0],
+        targetString: `100110`,
+        explanation: `Từ trái sang phải: Đèn 1 Sáng (1), Đèn 2 Tắt (0), Đèn 3 Tắt (0), Đèn 4 Sáng (1), Đèn 5 Sáng (1), Đèn 6 Tắt (0) → Mã đúng là 100110.`
+      },
+      {
+        id: 'q11',
+        num: 11,
+        type: 'weighted_bulbs',
+        title: `Bóng đèn tính tuổi của Bảo An (6 tuổi)`,
+        subtitle: `Bảo An sinh năm 2020, năm nay 6 tuổi! Hãy bật các bóng đèn có giá trị [8] [4] [2] [1] sao cho tổng đúng bằng 6.`,
+        weights: [8, 4, 2, 1],
+        target: [0, 1, 1, 0],
+        targetSum: 6,
+        explanation: `Để có tổng bằng 6, ta bật đèn số 4 và đèn số 2 (4 + 2 = 6), tắt đèn 8 và đèn 1 → Mã nhị phân của số 6 là 0110!`
+      },
+      {
+        id: 'q12',
+        num: 12,
+        type: 'invert_bulbs',
+        title: `Phép thuật Đảo Ngược (0 ↔ 1)`,
+        subtitle: `Dãy đèn mẫu đang là [1 0 1 0]. Hãy gạt công tắc để ĐẢO NGƯỢC tất cả (1 thành 0, 0 thành 1)!`,
+        sample: [1, 0, 1, 0],
+        target: [0, 1, 0, 1],
+        explanation: `Đảo ngược từng vị trí của [1 0 1 0]: 1→0, 0→1, 1→0, 0→1. Kết quả đúng là 0 1 0 1!`
+      }
+    ];
+
+    const BADGES_META = [
+      { id: `b_rookie`, name: `Tân Binh 0–1`, desc: `Thực hiện thao tác đầu tiên` },
+      { id: `b_cipher`, name: `Thám Tử Giải Mã`, desc: `Đúng cả 5 câu Tên Bé (AN, BAO, NGO KHAC VU)` },
+      { id: `b_pixel`, name: `Họa Sĩ Pixel Hồng`, desc: `Hoàn thành cả 3 tranh 0–1` },
+      { id: `b_lights`, name: `Kỹ Sư Ánh Sáng`, desc: `Thắng cả 4 trò chơi Bóng Đèn` },
+      { id: `b_master`, name: `Siêu Điệp Viên Bảo An`, desc: `Đạt từ 10/12 câu đúng trở lên` }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    function createEmptyGrid() {
+      return Array.from({ length: 7 }, () => [0, 0, 0, 0, 0, 0, 0]);
+    }
+
+    const appState = {
+      lookupFilter: 'family',
+      selectedLookupLetter: 'A',
+      showLookupPanel: true,
+      showPixelNumbers: true,
+      sfxEnabled: true,
+      musicPlaying: false,
+      activeCipherSlot: { q1: 0, q2: 0, q3: 0, q4: 0, q5: 0 },
+      cipherAnswers: {
+        q1: ['', ''],
+        q2: ['', '', ''],
+        q3: ['', '', ''],
+        q4: ['', '', '', ''],
+        q5: ['', '']
+      },
+      pixelGrids: {
+        q6: createEmptyGrid(),
+        q7: createEmptyGrid(),
+        q8: createEmptyGrid(),
+        free: createEmptyGrid()
+      },
+      switchStates: {
+        q9: [0, 0, 0, 0, 0],
+        q10: '',
+        q11: [0, 0, 0, 0],
+        q12: [0, 0, 0, 0]
+      },
+      checkedResults: {},
+      pixelDiffs: {},
+      unlockedBadges: [],
+      parentNote: ``
+    };
+
+    // =========================================================================
+    // WEB AUDIO API: PLAYFUL MUSIC & SOUND EFFECTS (Zero external audio files)
+    // =========================================================================
+    let audioCtx = null;
+    let musicTimer = null;
+    let musicStep = 0;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type, volume, delay) {
+      if (!appState.sfxEnabled && !delay) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const startTime = ctx.currentTime + (delay || 0);
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, startTime);
+      gain.gain.setValueAtTime(0.001, startTime);
+      gain.gain.exponentialRampToValueAtTime(volume || 0.14, startTime + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, startTime + (duration || 0.14));
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(startTime);
+      osc.stop(startTime + (duration || 0.14) + 0.02);
+    }
+
+    function playBitSound(bitVal) {
+      if (!appState.sfxEnabled) return;
+      if (bitVal === 1) {
+        playTone(659.25, 0.12, 'triangle', 0.15, 0);
+      } else {
+        playTone(392.0, 0.11, 'sine', 0.12, 0);
+      }
+    }
+
+    function playTapSound() {
+      if (!appState.sfxEnabled) return;
+      playTone(523.25, 0.09, 'sine', 0.11, 0);
+    }
+
+    function playCorrectSound() {
+      if (!appState.sfxEnabled) return;
+      playTone(523.25, 0.12, 'triangle', 0.16, 0);
+      playTone(659.25, 0.12, 'triangle', 0.16, 0.09);
+      playTone(783.99, 0.14, 'triangle', 0.17, 0.18);
+      playTone(1046.5, 0.28, 'triangle', 0.18, 0.27);
+    }
+
+    function playWrongSound() {
+      if (!appState.sfxEnabled) return;
+      playTone(330, 0.14, 'sine', 0.12, 0);
+      playTone(261.63, 0.22, 'sine', 0.12, 0.12);
+    }
+
+    function playBadgeFanfare() {
+      if (!appState.sfxEnabled) return;
+      const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+      notes.forEach((f, idx) => {
+        playTone(f, 0.18, 'triangle', 0.17, idx * 0.08);
+      });
+    }
+
+    function startMusicLoop() {
+      const melody = [
+        523.25, 659.25, 783.99, 659.25,
+        880.0, 783.99, 659.25, 587.33,
+        523.25, 587.33, 659.25, 783.99,
+        659.25, 587.33, 523.25, 0
+      ];
+      stopMusicLoop();
+      musicStep = 0;
+      musicTimer = setInterval(() => {
+        if (!appState.musicPlaying) return;
+        const freq = melody[musicStep % melody.length];
+        if (freq > 0) {
+          const ctx = getAudioCtx();
+          if (ctx) {
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.055, now + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.28);
+          }
+        }
+        musicStep += 1;
+      }, 310);
+    }
+
+    function stopMusicLoop() {
+      if (musicTimer) {
+        clearInterval(musicTimer);
+        musicTimer = null;
+      }
+    }
+
+    function toggleMusic() {
+      appState.musicPlaying = !appState.musicPlaying;
+      const btn = document.getElementById('btn-music');
+      const label = document.getElementById('music-label');
+      if (appState.musicPlaying) {
+        getAudioCtx();
+        startMusicLoop();
+        if (label) label.textContent = `Nhạc nền: Đang phát ♫`;
+        if (btn) btn.classList.add('btn-secondary');
+      } else {
+        stopMusicLoop();
+        if (label) label.textContent = `Bật nhạc vui nhộn`;
+        if (btn) btn.classList.remove('btn-secondary');
+      }
+    }
+
+    function toggleSfx() {
+      appState.sfxEnabled = !appState.sfxEnabled;
+      const btn = document.getElementById('btn-sfx');
+      const label = document.getElementById('sfx-label');
+      if (appState.sfxEnabled) {
+        playTapSound();
+        if (label) label.textContent = `Âm thanh: Đang bật`;
+        if (btn) btn.classList.add('is-active');
+      } else {
+        if (label) label.textContent = `Âm thanh: Đang tắt`;
+        if (btn) btn.classList.remove('is-active');
+      }
+      persistState();
+    }
+
+    // =========================================================================
+    // CONFETTI & CELEBRATION BANNER
+    // =========================================================================
+    let celebrationTimeout = null;
+
+    function launchConfetti() {
+      const layer = document.getElementById('confetti-layer');
+      if (!layer) return;
+      layer.innerHTML = '';
+      const colors = [`var(--primary)`, `var(--primary-container)`, `var(--secondary)`, `var(--tertiary)`, `var(--bulb-glow)`];
+      for (let i = 0; i < 28; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = `${Math.round(Math.random() * 96)}%`;
+        piece.style.top = `${Math.round(Math.random() * 14)}%`;
+        piece.style.background = colors[i % colors.length];
+        piece.style.animationDelay = `${(Math.random() * 0.35).toFixed(2)}s`;
+        layer.appendChild(piece);
+      }
+      setTimeout(() => {
+        if (layer) layer.innerHTML = '';
+      }, 1900);
+    }
+
+    function showCelebration(title, text) {
+      const banner = document.getElementById('celebration-banner');
+      const titleEl = document.getElementById('celebration-title');
+      const textEl = document.getElementById('celebration-text');
+      const iconEl = document.getElementById('celebration-icon');
+      if (!banner || !titleEl || !textEl) return;
+      titleEl.textContent = title;
+      textEl.textContent = text;
+      if (iconEl) iconEl.innerHTML = getBadgeSvg(true, 44);
+      banner.classList.add('is-shown');
+      launchConfetti();
+      clearTimeout(celebrationTimeout);
+      celebrationTimeout = setTimeout(() => {
+        banner.classList.remove('is-shown');
+      }, 4500);
+    }
+
+    function hideCelebration() {
+      const banner = document.getElementById('celebration-banner');
+      if (banner) banner.classList.remove('is-shown');
+    }
+
+    // =========================================================================
+    // STATE PERSISTENCE (notebookAppApi)
+    // =========================================================================
+    async function persistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') return;
+      try {
+        await window.notebookAppApi.setAppState({
+          showPixelNumbers: appState.showPixelNumbers,
+          sfxEnabled: appState.sfxEnabled,
+          cipherAnswers: appState.cipherAnswers,
+          pixelGrids: appState.pixelGrids,
+          switchStates: appState.switchStates,
+          checkedResults: appState.checkedResults,
+          unlockedBadges: appState.unlockedBadges,
+          parentNote: appState.parentNote
+        });
+      } catch (e) {
+        // Ignore transient persistence errors
+      }
+    }
+
+    async function loadSavedState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.getAppState !== 'function') return;
+      try {
+        const saved = await window.notebookAppApi.getAppState();
+        if (!saved || typeof saved !== 'object') return;
+        if (typeof saved.showPixelNumbers === 'boolean') appState.showPixelNumbers = saved.showPixelNumbers;
+        if (typeof saved.sfxEnabled === 'boolean') appState.sfxEnabled = saved.sfxEnabled;
+        if (saved.cipherAnswers && typeof saved.cipherAnswers === 'object') {
+          Object.keys(appState.cipherAnswers).forEach((k) => {
+            if (Array.isArray(saved.cipherAnswers[k])) {
+              appState.cipherAnswers[k] = saved.cipherAnswers[k].slice(0, appState.cipherAnswers[k].length);
+            }
+          });
+        }
+        if (saved.pixelGrids && typeof saved.pixelGrids === 'object') {
+          Object.keys(appState.pixelGrids).forEach((k) => {
+            if (Array.isArray(saved.pixelGrids[k]) && saved.pixelGrids[k].length === 7) {
+              appState.pixelGrids[k] = saved.pixelGrids[k].map((row) =>
+                Array.isArray(row) && row.length === 7 ? row.map((v) => (v ? 1 : 0)) : [0,0,0,0,0,0,0]
+              );
+            }
+          });
+        }
+        if (saved.switchStates && typeof saved.switchStates === 'object') {
+          if (Array.isArray(saved.switchStates.q9) && saved.switchStates.q9.length === 5) {
+            appState.switchStates.q9 = saved.switchStates.q9.map((v) => (v ? 1 : 0));
+          }
+          if (typeof saved.switchStates.q10 === 'string') {
+            appState.switchStates.q10 = saved.switchStates.q10.slice(0, 6);
+          }
+          if (Array.isArray(saved.switchStates.q11) && saved.switchStates.q11.length === 4) {
+            appState.switchStates.q11 = saved.switchStates.q11.map((v) => (v ? 1 : 0));
+          }
+          if (Array.isArray(saved.switchStates.q12) && saved.switchStates.q12.length === 4) {
+            appState.switchStates.q12 = saved.switchStates.q12.map((v) => (v ? 1 : 0));
+          }
+        }
+        if (saved.checkedResults && typeof saved.checkedResults === 'object') {
+          appState.checkedResults = saved.checkedResults;
+        }
+        if (Array.isArray(saved.unlockedBadges)) {
+          appState.unlockedBadges = saved.unlockedBadges;
+        }
+        if (typeof saved.parentNote === 'string') {
+          appState.parentNote = saved.parentNote;
+        }
+      } catch (e) {
+        // Ignore load errors and start fresh
+      }
+    }
+
+    // =========================================================================
+    // HELPER RENDERERS (SVG, Badges, Bulbs)
+    // =========================================================================
+    function getBadgeSvg(unlocked, size) {
+      const s = size || 58;
+      const fillMain = unlocked ? `var(--primary)` : `var(--outline-variant)`;
+      const fillInner = unlocked ? `var(--primary-container)` : `var(--surface-container-high)`;
+      const starFill = unlocked ? `var(--surface-container-low)` : `var(--outline)`;
+      return `<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="28" fill="${fillMain}"/>
+        <circle cx="32" cy="32" r="22" fill="${fillInner}"/>
+        <polygon points="32,15 36.8,25.2 48,26.8 39.8,34.7 41.8,45.8 32,40.4 22.2,45.8 24.2,34.7 16,26.8 27.2,25.2" fill="${starFill}"/>
+      </svg>`;
+    }
+
+    function getBulbSvg(isOn) {
+      const glassFill = isOn ? `var(--bulb-glow-core)` : `var(--bulb-off)`;
+      const glassStroke = isOn ? `var(--gold-badge)` : `var(--outline)`;
+      const filamentStroke = isOn ? `var(--primary)` : `var(--outline)`;
+      const rays = isOn
+        ? `<line x1="32" y1="2" x2="32" y2="8" stroke="var(--gold-badge)" stroke-width="3" stroke-linecap="round"/>
+           <line x1="10" y1="12" x2="15" y2="17" stroke="var(--gold-badge)" stroke-width="3" stroke-linecap="round"/>
+           <line x1="54" y1="12" x2="49" y2="17" stroke="var(--gold-badge)" stroke-width="3" stroke-linecap="round"/>`
+        : ``;
+      return `<svg width="58" height="68" viewBox="0 0 64 72" aria-hidden="true">
+        ${rays}
+        <path d="M32 12 C20 12 12 21 12 32 C12 40 18 46 22 51 L42 51 C46 46 52 40 52 32 C52 21 44 12 32 12 Z" fill="${glassFill}" stroke="${glassStroke}" stroke-width="3"/>
+        <path d="M26 35 Q32 27 38 35" fill="none" stroke="${filamentStroke}" stroke-width="2.5" stroke-linecap="round"/>
+        <rect x="23" y="51" width="18" height="10" rx="4" fill="var(--bulb-base)"/>
+        <rect x="26" y="61" width="12" height="5" rx="2.5" fill="var(--on-surface-variant)"/>
+      </svg>`;
+    }
+
+    function renderMiniLampsHtml(bits) {
+      return `<span class="mini-lamps" aria-hidden="true">` +
+        bits.split('').map((b) => `<span class="mini-lamp ${b === '1' ? 'is-on' : ''}"></span>`).join('') +
+      `</span>`;
+    }
+
+    // =========================================================================
+    // RULE LOOKUP CHART
+    // =========================================================================
+    function toggleLookupPanel() {
+      appState.showLookupPanel = !appState.showLookupPanel;
+      const panel = document.getElementById('lookup-panel');
+      const btn = document.getElementById('btn-toggle-lookup');
+      if (panel) panel.style.display = appState.showLookupPanel ? 'flex' : 'none';
+      if (btn) btn.textContent = appState.showLookupPanel ? `Thu gọn bảng tra cứu` : `Mở bảng tra cứu`;
+    }
+
+    function setLookupFilter(mode) {
+      appState.lookupFilter = mode;
+      const fBtn = document.getElementById('filter-family');
+      const aBtn = document.getElementById('filter-all');
+      if (fBtn) fBtn.classList.toggle('is-active', mode === 'family');
+      if (aBtn) aBtn.classList.toggle('is-active', mode === 'all');
+      playTapSound();
+      renderLookupGrid();
+    }
+
+    function selectLookupLetter(letter) {
+      appState.selectedLookupLetter = letter;
+      playTapSound();
+      renderLookupInspector();
+      renderLookupGrid();
+    }
+
+    function renderLookupInspector() {
+      const item = ALPHABET_5BIT.find((x) => x.letter === appState.selectedLookupLetter) || ALPHABET_5BIT[0];
+      const letterEl = document.getElementById('insp-letter');
+      const descEl = document.getElementById('insp-desc');
+      const weightsEl = document.getElementById('insp-weights');
+      if (letterEl) letterEl.textContent = item.letter;
+      if (descEl) descEl.textContent = `Vị trí chữ cái số ${item.index} • Mã 5-bit: ${item.bits}`;
+      if (weightsEl) {
+        const weights = [16, 8, 4, 2, 1];
+        weightsEl.innerHTML = item.bits.split('').map((b, idx) => {
+          const isOn = b === '1';
+          return `<div class="weight-pill ${isOn ? 'is-on' : ''}">
+            <span style="font-size:0.75rem; font-weight:700;">Giá trị ${weights[idx]}</span>
+            <span style="font-size:1.1rem; font-weight:900;">${b}</span>
+          </div>`;
+        }).join('');
+      }
+    }
+
+    function renderLookupGrid() {
+      const grid = document.getElementById('lookup-grid');
+      if (!grid) return;
+      const list = appState.lookupFilter === 'family'
+        ? ALPHABET_5BIT.filter((x) => FAMILY_LETTERS.includes(x.letter))
+        : ALPHABET_5BIT;
+      grid.innerHTML = list.map((item) => {
+        const isSel = item.letter === appState.selectedLookupLetter;
+        return `<button type="button" class="lookup-chip ${isSel ? 'is-selected' : ''}" onclick="selectLookupLetter('${item.letter}')">
+          <span class="lookup-letter">${item.letter}</span>
+          ${renderMiniLampsHtml(item.bits)}
+          <span class="lookup-bits">${item.bits}</span>
+        </button>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // MISSION 1: 5-BIT CIPHER DECODING
+    // =========================================================================
+    function unlockRookieBadgeIfNeeded() {
+      if (!appState.unlockedBadges.includes('b_rookie')) {
+        appState.unlockedBadges.push('b_rookie');
+        playBadgeFanfare();
+        showCelebration(`Huy hiệu: Tân Binh 0–1!`, `Bảo An đã bắt đầu hành trình giải mã siêu ngầu!`);
+        renderBadges();
+        updateTopStats();
+      }
+    }
+
+    function selectCipherSlot(qId, slotIdx) {
+      appState.activeCipherSlot[qId] = slotIdx;
+      playTapSound();
+      renderMission1();
+    }
+
+    function inputCipherLetter(qId, letter) {
+      unlockRookieBadgeIfNeeded();
+      const q = MISSION_1_QUESTIONS.find((item) => item.id === qId);
+      if (!q) return;
+      const idx = appState.activeCipherSlot[qId] || 0;
+      appState.cipherAnswers[qId][idx] = letter;
+      playBitSound(1);
+      // Move to next empty slot if available
+      const nextEmpty = appState.cipherAnswers[qId].findIndex((v, i) => i > idx && !v);
+      if (nextEmpty !== -1) {
+        appState.activeCipherSlot[qId] = nextEmpty;
+      } else if (idx + 1 < q.codes.length) {
+        appState.activeCipherSlot[qId] = idx + 1;
+      }
+      // Clear previous status until re-checked
+      delete appState.checkedResults[qId];
+      renderMission1();
+      persistState();
+    }
+
+    function clearCipherQuestion(qId) {
+      const q = MISSION_1_QUESTIONS.find((item) => item.id === qId);
+      if (!q) return;
+      appState.cipherAnswers[qId] = q.codes.map(() => '');
+      appState.activeCipherSlot[qId] = 0;
+      delete appState.checkedResults[qId];
+      playTapSound();
+      renderMission1();
+      updateTopStats();
+      renderSummarySection();
+      persistState();
+    }
+
+    function checkCipherQuestion(qId, silent) {
+      const q = MISSION_1_QUESTIONS.find((item) => item.id === qId);
+      if (!q) return false;
+      const userWord = (appState.cipherAnswers[qId] || []).join('');
+      const isCorrect = userWord === q.answer;
+      appState.checkedResults[qId] = isCorrect;
+      if (!silent) {
+        if (isCorrect) {
+          playCorrectSound();
+        } else {
+          playWrongSound();
+        }
+        evaluateBadges();
+        renderMission1();
+        updateTopStats();
+        renderSummarySection();
+        persistState();
+      }
+      return isCorrect;
+    }
+
+    function toggleCipherHint(qId) {
+      const container = document.getElementById('mission-1-container');
+      if (!container) return;
+      const hintEl = container.querySelector(`[data-hint-for="${qId}"]`);
+      if (hintEl) {
+        hintEl.classList.toggle('is-visible');
+        playTapSound();
+      }
+    }
+
+    function resetMission1(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Nhấn lại để xóa Phần 1`;
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `Làm lại Phần 1`;
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `Làm lại Phần 1`;
+      }
+      MISSION_1_QUESTIONS.forEach((q) => {
+        appState.cipherAnswers[q.id] = q.codes.map(() => '');
+        appState.activeCipherSlot[q.id] = 0;
+        delete appState.checkedResults[q.id];
+      });
+      playTapSound();
+      renderMission1();
+      updateTopStats();
+      renderSummarySection();
+      persistState();
+    }
+
+    function renderMission1() {
+      const container = document.getElementById('mission-1-container');
+      if (!container) return;
+
+      const keyChoices = FAMILY_LETTERS;
+
+      container.innerHTML = MISSION_1_QUESTIONS.map((q) => {
+        const ansArr = appState.cipherAnswers[q.id] || [];
+        const activeIdx = appState.activeCipherSlot[q.id] || 0;
+        const status = appState.checkedResults[q.id];
+
+        let statusHtml = `<span class="status-pill">Chưa kiểm tra</span>`;
+        if (status === true) statusHtml = `<span class="status-pill is-correct">✓ Chính xác (+10 ★)</span>`;
+        else if (status === false) statusHtml = `<span class="status-pill is-wrong">Thử lại nhé!</span>`;
+
+        const unitsHtml = q.codes.map((code, idx) => {
+          const val = ansArr[idx] || '';
+          const isActive = idx === activeIdx;
+          return `<div class="cipher-unit ${isActive ? 'is-active' : ''}" role="button" tabindex="0" onclick="selectCipherSlot('${q.id}', ${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectCipherSlot('${q.id}', ${idx});}">
+            <span class="kicker-label">Cụm ${idx + 1}</span>
+            ${renderMiniLampsHtml(code)}
+            <span class="bit-code-display">${code.split('').join(' ')}</span>
+            <div class="letter-slot ${val ? 'is-filled' : ''}">${val || '?'}</div>
+          </div>`;
+        }).join('');
+
+        const keysHtml = keyChoices.map((ch) =>
+          `<button type="button" class="key-btn" onclick="inputCipherLetter('${q.id}', '${ch}')">${ch}</button>`
+        ).join('');
+
+        let feedbackHtml = ``;
+        if (status === true) {
+          feedbackHtml = `<div class="feedback-box is-visible is-correct">
+            <strong>Tuyệt vời Bảo An! Mật mã đúng là ${q.answer} 🎉</strong>
+            <span><strong>Giải thích chi tiết:</strong> ${q.explanation}</span>
+          </div>`;
+        } else if (status === false) {
+          const currentStr = ansArr.map((x) => x || '_').join('');
+          feedbackHtml = `<div class="feedback-box is-visible is-wrong">
+            <strong>Gần đúng rồi! Bé đang ghép: ${currentStr}</strong>
+            <span>Bảo An soi lại từng cụm 5 bóng đèn trong Bảng Tra Cứu ở trên nhé. Đáp án đúng gồm ${q.codes.length} chữ cái.</span>
+          </div>`;
+        }
+
+        const hintItems = q.codes.map((code, idx) => {
+          const dec = parseInt(code, 2);
+          return `Cụm ${idx + 1} (${code}) là chữ cái thứ ${dec} trong bảng chữ cái`;
+        }).join(' • ');
+
+        return `<article class="question-card ${status === true ? 'state-correct' : ''}">
+          <div class="question-top">
+            <div>
+              <span class="badge-pill">Câu ${q.num}</span>
+              <h3 style="margin-top:var(--space-xs);">${q.title}</h3>
+              <p style="margin:0; font-size:0.95rem; color:var(--on-surface-variant);">${q.subtitle}</p>
+            </div>
+            ${statusHtml}
+          </div>
+
+          <div class="cipher-groups">${unitsHtml}</div>
+
+          <div>
+            <span class="kicker-label" style="margin-bottom:var(--space-xs);">Chọn chữ cái để điền vào ô đang chọn:</span>
+            <div class="cipher-keyboard">${keysHtml}</div>
+          </div>
+
+          <div class="pill-row">
+            <button type="button" class="btn btn-primary" onclick="checkCipherQuestion('${q.id}', false)">Kiểm tra câu ${q.num}</button>
+            <button type="button" class="btn btn-soft" onclick="toggleCipherHint('${q.id}')">Xem gợi ý</button>
+            <button type="button" class="btn btn-quiet" onclick="clearCipherQuestion('${q.id}')">Xóa làm lại</button>
+          </div>
+
+          <div class="feedback-box is-hint" data-hint-for="${q.id}">
+            <strong>Gợi ý nhỏ cho Bảo An:</strong>
+            <span>${hintItems}.</span>
+          </div>
+
+          ${feedbackHtml}
+        </article>`;
+      }).join('');
+
+      const allSolved = MISSION_1_QUESTIONS.every((q) => appState.checkedResults[q.id] === true);
+      const famBanner = document.getElementById('family-secret-banner');
+      if (famBanner) famBanner.style.display = allSolved ? 'flex' : 'none';
+    }
+
+    // =========================================================================
+    // MISSION 2: PINK PIXEL ART 0-1
+    // =========================================================================
+    let isPainting = false;
+    let paintValue = 1;
+
+    document.addEventListener('pointerup', () => {
+      isPainting = false;
+    });
+
+    function togglePixelNumbers() {
+      appState.showPixelNumbers = !appState.showPixelNumbers;
+      const btn = document.getElementById('btn-toggle-pixel-nums');
+      if (btn) {
+        btn.classList.toggle('is-active', appState.showPixelNumbers);
+        btn.textContent = appState.showPixelNumbers ? `Đang hiện số 0/1 trong ô` : `Ẩn số 0/1 (chỉ hiện màu)`;
+      }
+      playTapSound();
+      renderMission2();
+      renderFreeStudio();
+      persistState();
+    }
+
+    function setPixelCell(qId, r, c, value, isStart) {
+      unlockRookieBadgeIfNeeded();
+      const grid = appState.pixelGrids[qId];
+      if (!grid || !grid[r]) return;
+      if (isStart) {
+        paintValue = grid[r][c] === 1 ? 0 : 1;
+        isPainting = true;
+      }
+      const nextVal = typeof value === 'number' ? value : paintValue;
+      if (grid[r][c] === nextVal) return;
+      grid[r][c] = nextVal;
+      playBitSound(nextVal);
+      if (qId === 'free') {
+        renderFreeStudio();
+      } else {
+        delete appState.checkedResults[qId];
+        delete appState.pixelDiffs[qId];
+        renderMission2();
+      }
+      persistState();
+    }
+
+    function clearPixelGrid(qId) {
+      appState.pixelGrids[qId] = createEmptyGrid();
+      delete appState.checkedResults[qId];
+      delete appState.pixelDiffs[qId];
+      playTapSound();
+      renderMission2();
+      updateTopStats();
+      renderSummarySection();
+      persistState();
+    }
+
+    function checkPixelQuestion(qId, silent) {
+      const q = MISSION_2_QUESTIONS.find((item) => item.id === qId);
+      if (!q) return false;
+      const grid = appState.pixelGrids[qId];
+      const diffs = [];
+      for (let r = 0; r < 7; r++) {
+        for (let c = 0; c < 7; c++) {
+          if (grid[r][c] !== q.target[r][c]) {
+            diffs.push(`${r}-${c}`);
+          }
+        }
+      }
+      const isCorrect = diffs.length === 0;
+      appState.checkedResults[qId] = isCorrect;
+      appState.pixelDiffs[qId] = diffs;
+      if (!silent) {
+        if (isCorrect) {
+          playCorrectSound();
+        } else {
+          playWrongSound();
+        }
+        evaluateBadges();
+        renderMission2();
+        updateTopStats();
+        renderSummarySection();
+        persistState();
+      }
+      return isCorrect;
+    }
+
+    function resetMission2(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Nhấn lại để xóa Phần 2`;
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `Làm lại Phần 2`;
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `Làm lại Phần 2`;
+      }
+      MISSION_2_QUESTIONS.forEach((q) => {
+        appState.pixelGrids[q.id] = createEmptyGrid();
+        delete appState.checkedResults[q.id];
+        delete appState.pixelDiffs[q.id];
+      });
+      playTapSound();
+      renderMission2();
+      updateTopStats();
+      renderSummarySection();
+      persistState();
+    }
+
+    function renderMission2() {
+      const container = document.getElementById('mission-2-container');
+      if (!container) return;
+
+      container.innerHTML = MISSION_2_QUESTIONS.map((q) => {
+        const grid = appState.pixelGrids[q.id];
+        const status = appState.checkedResults[q.id];
+        const diffs = appState.pixelDiffs[q.id] || [];
+
+        let statusHtml = `<span class="status-pill">Chưa kiểm tra</span>`;
+        if (status === true) statusHtml = `<span class="status-pill is-correct">✓ Hoàn hảo (+10 ★)</span>`;
+        else if (status === false) statusHtml = `<span class="status-pill is-wrong">Còn ${diffs.length} ô cần chỉnh</span>`;
+
+        const rowsHtml = q.target.map((targetRow, r) => {
+          const rowMatch = targetRow.every((val, c) => grid[r][c] === val);
+          const cellsHtml = targetRow.map((_, c) => {
+            const cellVal = grid[r][c];
+            const isDiff = diffs.includes(`${r}-${c}`);
+            const numLabel = appState.showPixelNumbers ? cellVal : '';
+            return `<button type="button"
+              class="pixel-cell ${cellVal === 1 ? 'is-on' : ''} ${isDiff ? 'is-diff' : ''}"
+              aria-label="Hàng ${r + 1} cột ${c + 1}, giá trị ${cellVal}"
+              onpointerdown="setPixelCell('${q.id}', ${r}, ${c}, null, true)"
+              onpointerenter="if(isPainting) setPixelCell('${q.id}', ${r}, ${c}, paintValue, false)"
+              >${numLabel}</button>`;
+          }).join('');
+
+          return `<div class="pixel-row">
+            <div class="row-code-pill ${rowMatch ? 'is-row-match' : ''}">
+              <span>${targetRow.join(' ')}</span>
+              ${rowMatch ? '<span>✓</span>' : ''}
+            </div>
+            <div class="pixel-cells-row">${cellsHtml}</div>
+          </div>`;
+        }).join('');
+
+        const miniDots = grid.flat().map((v) => `<div class="mini-preview-dot ${v === 1 ? 'is-on' : ''}"></div>`).join('');
+
+        let feedbackHtml = ``;
+        if (status === true) {
+          feedbackHtml = `<div class="feedback-box is-visible is-correct">
+            <strong>Tuyệt đẹp! Bức tranh ${q.targetName} đã hoàn thành! 🎉</strong>
+            <span><strong>Giải thích chi tiết:</strong> ${q.explanation}</span>
+          </div>`;
+        } else if (status === false) {
+          feedbackHtml = `<div class="feedback-box is-visible is-wrong">
+            <strong>Sắp xong rồi! Còn ${diffs.length} ô được khoanh viền cam chưa khớp mã 0–1.</strong>
+            <span>Mỗi hàng có dấu ✓ xanh là hàng đó đã vẽ đúng hết! Bé nhìn lại các hàng chưa có dấu ✓ nhé.</span>
+          </div>`;
+        }
+
+        return `<article class="question-card ${status === true ? 'state-correct' : ''}">
+          <div class="question-top">
+            <div>
+              <span class="badge-pill">Câu ${q.num}</span>
+              <h3 style="margin-top:var(--space-xs);">${q.title}</h3>
+              <p style="margin:0; font-size:0.95rem; color:var(--on-surface-variant);">${q.subtitle}</p>
+            </div>
+            ${statusHtml}
+          </div>
+
+          <div class="pixel-workspace">
+            <div class="pixel-matrix-rows">${rowsHtml}</div>
+            <div class="pixel-preview-card">
+              <span class="kicker-label">Hình thu nhỏ của bé</span>
+              <div class="mini-preview-grid">${miniDots}</div>
+              <div style="font-size:0.9rem; color:var(--on-surface-variant);">
+                Quy tắc: <strong>0</strong> = Trắng, <strong>1</strong> = Hồng
+              </div>
+              <div class="pill-row" style="justify-content:center;">
+                <button type="button" class="btn btn-primary" onclick="checkPixelQuestion('${q.id}', false)">Kiểm tra tranh</button>
+                <button type="button" class="btn btn-quiet" onclick="clearPixelGrid('${q.id}')">Xóa vẽ lại</button>
+              </div>
+            </div>
+          </div>
+
+          ${feedbackHtml}
+        </article>`;
+      }).join('');
+    }
+
+    function applyFreeStamp(stampKey) {
+      const pattern = FREE_STAMPS[stampKey];
+      if (!pattern) return;
+      appState.pixelGrids.free = pattern.map((r) => r.slice());
+      playCorrectSound();
+      renderFreeStudio();
+      persistState();
+    }
+
+    function clearFreeStudio() {
+      appState.pixelGrids.free = createEmptyGrid();
+      playTapSound();
+      renderFreeStudio();
+      persistState();
+    }
+
+    function renderFreeStudio() {
+      const gridEl = document.getElementById('free-studio-grid');
+      const prevEl = document.getElementById('free-studio-preview');
+      const codeEl = document.getElementById('free-studio-code');
+      const grid = appState.pixelGrids.free;
+      if (gridEl) {
+        gridEl.innerHTML = grid.map((row, r) => {
+          const cells = row.map((v, c) => {
+            const numLabel = appState.showPixelNumbers ? v : '';
+            return `<button type="button"
+              class="pixel-cell ${v === 1 ? 'is-on' : ''}"
+              aria-label="Ô tự do hàng ${r + 1} cột ${c + 1}, giá trị ${v}"
+              onpointerdown="setPixelCell('free', ${r}, ${c}, null, true)"
+              onpointerenter="if(isPainting) setPixelCell('free', ${r}, ${c}, paintValue, false)"
+              >${numLabel}</button>`;
+          }).join('');
+          return `<div class="pixel-row">
+            <span class="row-code-pill">Hàng ${r + 1}</span>
+            <div class="pixel-cells-row">${cells}</div>
+          </div>`;
+        }).join('');
+      }
+      if (prevEl) {
+        prevEl.innerHTML = grid.flat().map((v) => `<div class="mini-preview-dot ${v === 1 ? 'is-on' : ''}"></div>`).join('');
+      }
+      if (codeEl) {
+        codeEl.textContent = grid.map((row) => row.join(' ')).join('\n');
+      }
+    }
+
+    // =========================================================================
+    // MISSION 3: LIGHT BULB SWITCH GAME
+    // =========================================================================
+    function toggleBulbSwitch(qId, idx) {
+      unlockRookieBadgeIfNeeded();
+      const arr = appState.switchStates[qId];
+      if (!Array.isArray(arr)) return;
+      arr[idx] = arr[idx] === 1 ? 0 : 1;
+      delete appState.checkedResults[qId];
+      playBitSound(arr[idx]);
+      renderMission3();
+      persistState();
+    }
+
+    function appendReadBulbBit(bit) {
+      unlockRookieBadgeIfNeeded();
+      if (appState.switchStates.q10.length >= 6) return;
+      appState.switchStates.q10 += String(bit);
+      delete appState.checkedResults.q10;
+      playBitSound(bit);
+      renderMission3();
+      persistState();
+    }
+
+    function backspaceReadBulbBit() {
+      appState.switchStates.q10 = appState.switchStates.q10.slice(0, -1);
+      delete appState.checkedResults.q10;
+      playTapSound();
+      renderMission3();
+      persistState();
+    }
+
+    function clearSwitchQuestion(qId) {
+      if (qId === 'q10') {
+        appState.switchStates.q10 = '';
+      } else if (Array.isArray(appState.switchStates[qId])) {
+        appState.switchStates[qId] = appState.switchStates[qId].map(() => 0);
+      }
+      delete appState.checkedResults[qId];
+      playTapSound();
+      renderMission3();
+      updateTopStats();
+      renderSummarySection();
+      persistState();
+    }
+
+    function checkSwitchQuestion(qId, silent) {
+      const q = MISSION_3_QUESTIONS.find((item) => item.id === qId);
+      if (!q) return false;
+      let isCorrect = false;
+      if (q.type === 'read_bulbs') {
+        isCorrect = appState.switchStates.q10 === q.targetString;
+      } else {
+        const arr = appState.switchStates[qId] || [];
+        isCorrect = q.target.every((val, idx) => arr[idx] === val);
+      }
+      appState.checkedResults[qId] = isCorrect;
+      if (!silent) {
+        if (isCorrect) {
+          playCorrectSound();
+        } else {
+          playWrongSound();
+        }
+        evaluateBadges();
+        renderMission3();
+        updateTopStats();
+        renderSummarySection();
+        persistState();
+      }
+      return isCorrect;
+    }
+
+    function resetMission3(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Nhấn lại để xóa Phần 3`;
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `Làm lại Phần 3`;
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `Làm lại Phần 3`;
+      }
+      appState.switchStates.q9 = [0, 0, 0, 0, 0];
+      appState.switchStates.q10 = '';
+      appState.switchStates.q11 = [0, 0, 0, 0];
+      appState.switchStates.q12 = [0, 0, 0, 0];
+      MISSION_3_QUESTIONS.forEach((q) => {
+        delete appState.checkedResults[q.id];
+      });
+      playTapSound();
+      renderMission3();
+      updateTopStats();
+      renderSummarySection();
+      persistState();
+    }
+
+    function renderMission3() {
+      const container = document.getElementById('mission-3-container');
+      if (!container) return;
+
+      container.innerHTML = MISSION_3_QUESTIONS.map((q) => {
+        const status = appState.checkedResults[q.id];
+        let statusHtml = `<span class="status-pill">Chưa kiểm tra</span>`;
+        if (status === true) statusHtml = `<span class="status-pill is-correct">✓ Chính xác (+10 ★)</span>`;
+        else if (status === false) statusHtml = `<span class="status-pill is-wrong">Kiểm tra lại nhé!</span>`;
+
+        let interactiveBody = ``;
+
+        if (q.type === 'read_bulbs') {
+          const bulbsHtml = q.displayBulbs.map((val, idx) => `
+            <div class="bulb-unit">
+              <span class="kicker-label">Đèn ${idx + 1}</span>
+              <div class="bulb-visual ${val === 1 ? 'is-on' : ''}">${getBulbSvg(val === 1)}</div>
+              <span class="badge-pill" style="${val === 1 ? '' : 'background:var(--surface-container); color:var(--on-surface-variant);'}">${val === 1 ? 'Đang BẬT' : 'Đang TẮT'}</span>
+            </div>
+          `).join('');
+
+          const typed = appState.switchStates.q10 || '';
+          const slotsHtml = [0,1,2,3,4,5].map((i) => {
+            const ch = typed[i];
+            return `<span class="bit-chip ${ch === '1' ? 'is-one' : ''}">${ch !== undefined ? ch : '?'}</span>`;
+          }).join('');
+
+          interactiveBody = `
+            <div class="bulbs-stage">${bulbsHtml}</div>
+            <div class="bit-readout-strip">
+              <span>Dãy số bé đọc được:</span>
+              ${slotsHtml}
+            </div>
+            <div class="pill-row">
+              <button type="button" class="btn btn-soft" onclick="appendReadBulbBit(0)">Bấm số 0 (Tắt)</button>
+              <button type="button" class="btn btn-primary" onclick="appendReadBulbBit(1)">Bấm số 1 (Bật)</button>
+              <button type="button" class="btn btn-quiet" onclick="backspaceReadBulbBit()">⌫ Xóa 1 số</button>
+            </div>
+          `;
+        } else {
+          const arr = appState.switchStates[q.id] || [];
+          const bulbsHtml = arr.map((val, idx) => {
+            const topTag = q.type === 'weighted_bulbs'
+              ? `Giá trị: ${q.weights[idx]}`
+              : (q.type === 'invert_bulbs' ? `Mẫu: ${q.sample[idx]}` : `Đèn ${idx + 1}`);
+            return `<div class="bulb-unit">
+              <span class="kicker-label">${topTag}</span>
+              <div class="bulb-visual ${val === 1 ? 'is-on' : ''}" role="button" tabindex="0" onclick="toggleBulbSwitch('${q.id}', ${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleBulbSwitch('${q.id}', ${idx});}" style="cursor:pointer;">
+                ${getBulbSvg(val === 1)}
+              </div>
+              <button type="button" class="switch-btn ${val === 1 ? 'is-on' : ''}" onclick="toggleBulbSwitch('${q.id}', ${idx})">
+                <span>${val === 1 ? '1 • BẬT' : '0 • TẮT'}</span>
+              </button>
+            </div>`;
+          }).join('');
+
+          let extraReadout = ``;
+          if (q.type === 'weighted_bulbs') {
+            const sum = arr.reduce((acc, v, i) => acc + (v === 1 ? q.weights[i] : 0), 0);
+            extraReadout = `<span class="badge-pill" style="font-size:1rem;">Tổng đang bật = ${sum}</span>`;
+          }
+
+          interactiveBody = `
+            <div class="bulbs-stage">${bulbsHtml}</div>
+            <div class="bit-readout-strip">
+              <span>Dãy bit hiện tại:</span>
+              ${arr.map((v) => `<span class="bit-chip ${v === 1 ? 'is-one' : ''}">${v}</span>`).join('')}
+              ${extraReadout}
+            </div>
+          `;
+        }
+
+        let feedbackHtml = ``;
+        if (status === true) {
+          feedbackHtml = `<div class="feedback-box is-visible is-correct">
+            <strong>Xuất sắc quá Điệp viên Bảo An! 💡</strong>
+            <span><strong>Giải thích chi tiết:</strong> ${q.explanation}</span>
+          </div>`;
+        } else if (status === false) {
+          feedbackHtml = `<div class="feedback-box is-visible is-wrong">
+            <strong>Chưa đúng rồi! Bé nhớ quy tắc: 1 = Bật sáng, 0 = Tắt tối nhé.</strong>
+            <span>Hãy kiểm tra lại từng bóng đèn từ trái sang phải rồi nhấn Kiểm tra lại nha!</span>
+          </div>`;
+        }
+
+        return `<article class="question-card ${status === true ? 'state-correct' : ''}">
+          <div class="question-top">
+            <div>
+              <span class="badge-pill">Câu ${q.num}</span>
+              <h3 style="margin-top:var(--space-xs);">${q.title}</h3>
+              <p style="margin:0; font-size:0.95rem; color:var(--on-surface-variant);">${q.subtitle}</p>
+            </div>
+            ${statusHtml}
+          </div>
+
+          ${interactiveBody}
+
+          <div class="pill-row">
+            <button type="button" class="btn btn-primary" onclick="checkSwitchQuestion('${q.id}', false)">Kiểm tra câu ${q.num}</button>
+            <button type="button" class="btn btn-quiet" onclick="clearSwitchQuestion('${q.id}')">Tắt hết làm lại</button>
+          </div>
+
+          ${feedbackHtml}
+        </article>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // BADGES, SCORING, SUMMARY & EMAIL REPORT
+    // =========================================================================
+    function getAllQuestionsFlat() {
+      const list = [];
+      MISSION_1_QUESTIONS.forEach((q) => list.push({ id: q.id, num: q.num, title: q.title, explanation: q.explanation, mission: 1 }));
+      MISSION_2_QUESTIONS.forEach((q) => list.push({ id: q.id, num: q.num, title: q.title, explanation: q.explanation, mission: 2 }));
+      MISSION_3_QUESTIONS.forEach((q) => list.push({ id: q.id, num: q.num, title: q.title, explanation: q.explanation, mission: 3 }));
+      return list;
+    }
+
+    function evaluateBadges() {
+      const newlyUnlocked = [];
+      const unlock = (badgeId) => {
+        if (!appState.unlockedBadges.includes(badgeId)) {
+          appState.unlockedBadges.push(badgeId);
+          newlyUnlocked.push(badgeId);
+        }
+      };
+
+      const m1Done = MISSION_1_QUESTIONS.every((q) => appState.checkedResults[q.id] === true);
+      const m2Done = MISSION_2_QUESTIONS.every((q) => appState.checkedResults[q.id] === true);
+      const m3Done = MISSION_3_QUESTIONS.every((q) => appState.checkedResults[q.id] === true);
+      const totalCorrect = getAllQuestionsFlat().filter((q) => appState.checkedResults[q.id] === true).length;
+
+      if (totalCorrect >= 1) unlock('b_rookie');
+      if (m1Done) unlock('b_cipher');
+      if (m2Done) unlock('b_pixel');
+      if (m3Done) unlock('b_lights');
+      if (totalCorrect >= 10) unlock('b_master');
+
+      if (newlyUnlocked.length > 0) {
+        const lastBadge = BADGES_META.find((b) => b.id === newlyUnlocked[newlyUnlocked.length - 1]);
+        playBadgeFanfare();
+        if (lastBadge) {
+          showCelebration(`Mở khóa huy hiệu: ${lastBadge.name}!`, lastBadge.desc);
+        }
+      }
+      renderBadges();
+    }
+
+    function renderBadges() {
+      const grid = document.getElementById('badges-grid');
+      if (!grid) return;
+      grid.innerHTML = BADGES_META.map((b) => {
+        const isUnlocked = appState.unlockedBadges.includes(b.id);
+        return `<div class="badge-card ${isUnlocked ? 'is-unlocked' : ''}">
+          ${getBadgeSvg(isUnlocked, 62)}
+          <div style="font-weight:800; color:${isUnlocked ? 'var(--primary)' : 'var(--on-surface-variant)'};">${b.name}</div>
+          <div style="font-size:0.86rem; color:var(--on-surface-variant);">${b.desc}</div>
+          <span class="status-pill ${isUnlocked ? 'is-correct' : ''}">${isUnlocked ? 'Đã nhận ✓' : 'Chưa mở'}</span>
+        </div>`;
+      }).join('');
+    }
+
+    function updateTopStats() {
+      const all = getAllQuestionsFlat();
+      const correctCount = all.filter((q) => appState.checkedResults[q.id] === true).length;
+      const pct = Math.round((correctCount / 12) * 100);
+
+      const scoreEl = document.getElementById('stat-score');
+      const starsEl = document.getElementById('stat-stars');
+      const badgesEl = document.getElementById('stat-badges');
+      const pctEl = document.getElementById('progress-percent');
+      const barEl = document.getElementById('main-progress-bar');
+      const fillEl = document.getElementById('main-progress-fill');
+
+      if (scoreEl) scoreEl.textContent = `${correctCount} / 12`;
+      if (starsEl) starsEl.textContent = `${correctCount * 10} ★`;
+      if (badgesEl) badgesEl.textContent = `${appState.unlockedBadges.length} / ${BADGES_META.length}`;
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (barEl) barEl.setAttribute('aria-valuenow', String(pct));
+    }
+
+    function gradeAllQuestions() {
+      MISSION_1_QUESTIONS.forEach((q) => checkCipherQuestion(q.id, true));
+      MISSION_2_QUESTIONS.forEach((q) => checkPixelQuestion(q.id, true));
+      MISSION_3_QUESTIONS.forEach((q) => checkSwitchQuestion(q.id, true));
+
+      const all = getAllQuestionsFlat();
+      const correctCount = all.filter((q) => appState.checkedResults[q.id] === true).length;
+
+      if (correctCount >= 8) {
+        playCorrectSound();
+        launchConfetti();
+      } else {
+        playTapSound();
+      }
+
+      evaluateBadges();
+      renderMission1();
+      renderMission2();
+      renderMission3();
+      updateTopStats();
+      renderSummarySection();
+      persistState();
+    }
+
+    function resetAllWork(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.add('btn-danger-arm');
+        btn.textContent = `Nhấn lần nữa để xóa hết điểm`;
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.classList.remove('btn-danger-arm');
+            btn.textContent = `Làm lại toàn bộ bài`;
+          }
+        }, 4000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.classList.remove('btn-danger-arm');
+        btn.textContent = `Làm lại toàn bộ bài`;
+      }
+
+      MISSION_1_QUESTIONS.forEach((q) => {
+        appState.cipherAnswers[q.id] = q.codes.map(() => '');
+        appState.activeCipherSlot[q.id] = 0;
+      });
+      MISSION_2_QUESTIONS.forEach((q) => {
+        appState.pixelGrids[q.id] = createEmptyGrid();
+      });
+      appState.switchStates.q9 = [0, 0, 0, 0, 0];
+      appState.switchStates.q10 = '';
+      appState.switchStates.q11 = [0, 0, 0, 0];
+      appState.switchStates.q12 = [0, 0, 0, 0];
+      appState.checkedResults = {};
+      appState.pixelDiffs = {};
+      appState.unlockedBadges = [];
+
+      playTapSound();
+      renderBadges();
+      renderMission1();
+      renderMission2();
+      renderMission3();
+      updateTopStats();
+      renderSummarySection();
+      persistState();
+    }
+
+    function buildEmailReportText() {
+      const all = getAllQuestionsFlat();
+      const correctCount = all.filter((q) => appState.checkedResults[q.id] === true).length;
+      const unlockedNames = BADGES_META
+        .filter((b) => appState.unlockedBadges.includes(b.id))
+        .map((b) => b.name);
+
+      const lines = [
+        `BÁO CÁO HỌC TẬP LẬP TRÌNH 0-1 (UNPLUGGED CODING)`,
+        `Học sinh: Ngô Bảo An (Sinh năm 2020)`,
+        `Người nhận: Ba Ngô Khắc Vũ (vungo79@gmail.com)`,
+        `--------------------------------------------------`,
+        `Tổng điểm: ${correctCount} / 12 câu đúng (${correctCount * 10} sao thưởng)`,
+        `Huy hiệu đạt được (${unlockedNames.length}/5): ${unlockedNames.length > 0 ? unlockedNames.join(', ') : 'Chưa mở khóa'}`,
+        ``
+      ];
+
+      if (appState.parentNote && appState.parentNote.trim()) {
+        lines.push(`Lời nhắn thêm: ${appState.parentNote.trim()}`);
+        lines.push(``);
+      }
+
+      lines.push(`CHI TIẾT TỪNG CÂU:`);
+      all.forEach((q) => {
+        const st = appState.checkedResults[q.id];
+        const statusText = st === true ? `ĐÚNG` : (st === false ? `CHƯA ĐÚNG` : `CHƯA LÀM`);
+        lines.push(`- Câu ${q.num} (${q.title}): [${statusText}]`);
+        lines.push(`  Giải thích: ${q.explanation}`);
+      });
+
+      return lines.join('\n');
+    }
+
+    function updateParentNote(val) {
+      appState.parentNote = val;
+      renderEmailPreview();
+      persistState();
+    }
+
+    function renderEmailPreview() {
+      const box = document.getElementById('email-preview-box');
+      const mailtoBtn = document.getElementById('btn-mailto-send');
+      const reportBody = buildEmailReportText();
+      if (box) box.textContent = reportBody;
+      if (mailtoBtn) {
+        const subject = encodeURIComponent(`[Báo cáo 0-1] Kết quả học tập của Điệp viên Ngô Bảo An`);
+        const body = encodeURIComponent(reportBody);
+        mailtoBtn.setAttribute('href', `mailto:vungo79@gmail.com?subject=${subject}&body=${body}`);
+      }
+    }
+
+    function renderSummarySection() {
+      const all = getAllQuestionsFlat();
+      const correctCount = all.filter((q) => appState.checkedResults[q.id] === true).length;
+      const checkedCount = all.filter((q) => typeof appState.checkedResults[q.id] === 'boolean').length;
+
+      const vHead = document.getElementById('verdict-headline');
+      const vSub = document.getElementById('verdict-sub');
+      const vPill = document.getElementById('verdict-score-pill');
+      const tbody = document.getElementById('summary-table-body');
+
+      if (vPill) vPill.textContent = `${correctCount} / 12 câu đúng`;
+      if (vHead && vSub) {
+        if (checkedCount === 0) {
+          vHead.textContent = `Sẵn sàng chấm điểm!`;
+          vSub.textContent = `Bé hãy làm các thử thách ở trên rồi nhấn "Chấm điểm tất cả 12 câu" nhé.`;
+        } else if (correctCount === 12) {
+          vHead.textContent = `Xuất sắc tuyệt đối 12/12! Siêu Điệp Viên Ngô Bảo An!`;
+          vSub.textContent = `Bảo An đã giải mã chính xác mọi bài tập nhị phân 0–1!`;
+        } else if (correctCount >= 8) {
+          vHead.textContent = `Giỏi quá Bảo An ơi! Đạt ${correctCount}/12 câu đúng!`;
+          vSub.textContent = `Bé chỉ còn vài câu nữa là đạt điểm tối đa rồi, xem giải thích bên dưới nhé.`;
+        } else {
+          vHead.textContent = `Cố lên Điệp Viên Bảo An! Hiện đạt ${correctCount}/12 câu đúng.`;
+          vSub.textContent = `Bé xem hướng dẫn chi tiết từng câu ở bảng dưới rồi thử làm lại nhé!`;
+        }
+      }
+
+      if (tbody) {
+        tbody.innerHTML = all.map((q) => {
+          const st = appState.checkedResults[q.id];
+          let badge = `<span class="status-pill">Chưa làm</span>`;
+          if (st === true) badge = `<span class="status-pill is-correct">✓ Đúng</span>`;
+          else if (st === false) badge = `<span class="status-pill is-wrong">Chưa đúng</span>`;
+
+          return `<tr>
+            <td style="font-weight:800; white-space:nowrap;">Câu ${q.num}</td>
+            <td style="font-weight:700;">${q.title}</td>
+            <td>${badge}</td>
+            <td style="color:var(--on-surface-variant); font-size:0.93rem;">${q.explanation}</td>
+          </tr>`;
+        }).join('');
+      }
+
+      renderEmailPreview();
+    }
+
+    async function copyReportToClipboard() {
+      const text = buildEmailReportText();
+      const fb = document.getElementById('email-action-feedback');
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        playCorrectSound();
+        if (fb) {
+          fb.textContent = `✓ Đã sao chép toàn bộ kết quả! Ba/Mẹ dán vào Gmail gửi tới vungo79@gmail.com nhé.`;
+          fb.classList.add('is-shown');
+        }
+      } catch (e) {
+        if (fb) {
+          fb.textContent = `Ba/Mẹ hãy chọn phần xem trước ở trên để sao chép hoặc tải file kết quả nhé.`;
+          fb.classList.add('is-shown');
+        }
+      }
+    }
+
+    function downloadReportFile() {
+      const text = buildEmailReportText();
+      const fb = document.getElementById('email-action-feedback');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: text,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'Ket_Qua_Diep_Vien_Bao_An.txt'
+        });
+      } else {
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Ket_Qua_Diep_Vien_Bao_An.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+      playCorrectSound();
+      if (fb) {
+        fb.textContent = `✓ Đã tải xuống file Ket_Qua_Diep_Vien_Bao_An.txt để gửi tới vungo79@gmail.com!`;
+        fb.classList.add('is-shown');
+      }
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      await loadSavedState();
+
+      const noteInput = document.getElementById('parent-note-input');
+      if (noteInput) noteInput.value = appState.parentNote || '';
+
+      const sfxBtn = document.getElementById('btn-sfx');
+      const sfxLabel = document.getElementById('sfx-label');
+      if (sfxBtn) sfxBtn.classList.toggle('is-active', appState.sfxEnabled);
+      if (sfxLabel) sfxLabel.textContent = appState.sfxEnabled ? `Âm thanh: Đang bật` : `Âm thanh: Đang tắt`;
+
+      const numBtn = document.getElementById('btn-toggle-pixel-nums');
+      if (numBtn) {
+        numBtn.classList.toggle('is-active', appState.showPixelNumbers);
+        numBtn.textContent = appState.showPixelNumbers ? `Đang hiện số 0/1 trong ô` : `Ẩn số 0/1 (chỉ hiện màu)`;
+      }
+
+      renderLookupInspector();
+      renderLookupGrid();
+      renderBadges();
+      renderMission1();
+      renderMission2();
+      renderFreeStudio();
+      renderMission3();
+      updateTopStats();
+      renderSummarySection();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
